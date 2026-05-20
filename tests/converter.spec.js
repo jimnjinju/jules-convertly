@@ -29,5 +29,12 @@ test('converter website basic functionality', async ({ page }) => {
   await input.fill('100');
   await expect(result).toContainText('212');
 
+  // Slider interaction check
+  const slider = page.locator('input[type="range"]');
+  await slider.fill('500');
+  await expect(input).toHaveValue('500');
+  // 500 Celsius to Fahrenheit: 500 * 9/5 + 32 = 900 + 32 = 932
+  await expect(result).toContainText('932');
+
   await page.screenshot({ path: 'screenshot.png', fullPage: true });
 });
